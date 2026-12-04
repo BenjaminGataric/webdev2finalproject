@@ -1,1 +1,3 @@
-export default function TextBox() {}
+const TextBox = () => {};
+
+export default TextBox;
