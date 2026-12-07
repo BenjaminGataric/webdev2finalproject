@@ -4,3 +4,5 @@ export interface Inventory {
   par: number;
   stock: number;
 }
+
+export const inventory: Inventory[] = [];
