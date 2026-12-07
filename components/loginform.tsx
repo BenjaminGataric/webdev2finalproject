@@ -12,7 +12,7 @@ interface UserProps {
   onAdded: (userAccount: UserAccount) => void;
 }
 const errorStyle = "text-sm text-red-900 mb-2";
-export default function SignUp({ onAdded }: UserProps) {
+const Login = ({ onAdded }: UserProps) => {
   const [serverError, setServerError] = useState("");
   const {
     register,
@@ -29,7 +29,7 @@ export default function SignUp({ onAdded }: UserProps) {
   const onSubmit: SubmitHandler<RegisterSchema> = async (data) => {
     setServerError("");
     const response = await fetch("/api/user", {
-      method: "POST",
+      method: "GET",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
@@ -43,7 +43,7 @@ export default function SignUp({ onAdded }: UserProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div>
-        <h1>Sign up</h1>
+        <h1>Log In</h1>
       </div>
       <div>
         <div>
@@ -79,4 +79,6 @@ export default function SignUp({ onAdded }: UserProps) {
       </div>
     </form>
   );
-}
+};
+
+export default Login;
