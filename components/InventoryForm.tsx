@@ -34,41 +34,45 @@ const InventoryForm = ({ onAdded }: InventoryProps) => {
 
   const onSubmit: SubmitHandler<InventoryInput> = async (data) => {
     setServerError("");
-    const response = await fetch("", {
+    if (!session) {
+      return;
+    }
+    const response = await fetch("/api/talks", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + session.access_token,
+      },
       body: JSON.stringify(data),
     });
-
-        if (response.ok) {
-            const created: Inventory = await response.json();
-            onAdded(created);
-            reset();
-        } else {
-            setServerError("The server SAID NO (" + response.status + ").");
-        }
-        
-    };
-    return (
-        <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="bg-white rounded-xl border bborder-slate-200 p-6"
-        >
-            <div className="mb-4">
-                <label htmlFor={label}>Name</label>
-                <input {...register("name")} className={textField}/>
-                {errors.name && <p className={errorText}>{errors.name.message}</p>}
-            </div>
-            <div className="mb-4">
-                <label htmlFor={label}>Par</label>
-                <input {...register("par")} className={textField}/>
-                {errors.par && <p className={errorText}>{errors.par.message}</p>}
-            </div>
-            <div className="mb-4">
-                <label htmlFor={label}>Stock</label>
-                <input {...register("stock")} className={textField}/>
-                {errors.stock && <p className={errorText}>{errors.stock.message}</p>}
-            </div>
+    if (response.ok) {
+      const created: Inventory = await response.json();
+      onAdded(created);
+      reset();
+    } else {
+      setServerError("The server SAID NO (" + response.status + ").");
+    }
+  };
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="bg-white rounded-xl border bborder-slate-200 p-6"
+    >
+      <div className="mb-4">
+        <label htmlFor={label}>Name</label>
+        <input {...register("name")} className={textField} />
+        {errors.name && <p className={errorText}>{errors.name.message}</p>}
+      </div>
+      <div className="mb-4">
+        <label htmlFor={label}>Par</label>
+        <input {...register("par")} className={textField} />
+        {errors.par && <p className={errorText}>{errors.par.message}</p>}
+      </div>
+      <div className="mb-4">
+        <label htmlFor={label}>Stock</label>
+        <input {...register("stock")} className={textField} />
+        {errors.stock && <p className={errorText}>{errors.stock.message}</p>}
+      </div>
 
       <p className="text-sm text-red-900 mb-2">{serverError}</p>
       <button
