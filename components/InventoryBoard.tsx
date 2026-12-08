@@ -24,7 +24,7 @@ const InventoryBoard = () => {
   useEffect(() => {
     const loadInventory = async () => {
       setLoading(true);
-      const response = await fetch("/");
+      const response = await fetch("/api/talks");
       const data: Inventory[] = await response.json();
       setInventories(data);
       setLoading(false);
@@ -32,9 +32,9 @@ const InventoryBoard = () => {
     loadInventory();
   }, []);
 
-  // const handleAdded = (inventory: Inventory) => {
-  //   setInventories([...inventories, inventory]);
-  // };
+  const handleAdded = (inventory: Inventory) => {
+    setInventories([...inventories, inventory]);
+  };
 
   const startEditing = (inventory: Inventory) => {
     setEditingId(inventory.id);
@@ -50,7 +50,7 @@ const InventoryBoard = () => {
     if (editingId === null) return;
 
     const response = await fetch(
-      `/
+      `/api/talks
       ${editingId}`,
       {
         method: "PATCH",
@@ -78,7 +78,7 @@ const InventoryBoard = () => {
   };
 
   const handleWithdraw = async (id: number) => {
-    const response = await fetch("/" + id, { method: "DELETE" });
+    const response = await fetch("/api/talks/" + id, { method: "DELETE" });
     if (response.ok) {
       setInventories(
         inventories.filter((inventories) => inventories.id !== id),
@@ -87,7 +87,6 @@ const InventoryBoard = () => {
   };
 
   const loadingText = loading ? "Loading Inventory..." : "";
-
   return (
     <main className="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
       <section>
