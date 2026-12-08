@@ -12,7 +12,7 @@ const SearchBox = ({ input, onInputChange }: Props) => {
         type="text"
         value={input}
         onChange={(event) => onInputChange(event.target.value)}
-        placeholder="Search by Name"
+        placeholder="Search"
         className=""
       ></input>
     </div>
