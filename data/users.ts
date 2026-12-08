@@ -18,7 +18,6 @@ export interface Profile {
   email?: string | null;
   username: string | null;
   role: Role;
-  created_at?: string;
 }
 
 // Old type from the first version of the forms
