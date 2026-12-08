@@ -2,18 +2,21 @@
 import { Inventory } from "@/data/inventory";
 import { inventorySchema, InventoryInput } from "@/schema/inventory";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { AuthContext } from "./AuthProvider";
 
 interface InventoryProps {
   onAdded: (talk: Inventory) => void;
 }
+
 const label = "block text-sm font-medium text-slate-700 mb-1";
 const textField =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const errorText = "text-sm text-rose-600 mt-1";
 
 const InventoryForm = ({ onAdded }: InventoryProps) => {
+  const { session } = useContext(AuthContext);
   const [serverError, setServerError] = useState("");
   const {
     register,
@@ -31,9 +34,15 @@ const InventoryForm = ({ onAdded }: InventoryProps) => {
 
   const onSubmit: SubmitHandler<InventoryInput> = async (data) => {
     setServerError("");
-    const response = await fetch("", {
+    if (!session) {
+      return;
+    }
+    const response = await fetch("/api/talks", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + session.access_token,
+      },
       body: JSON.stringify(data),
     });
 
