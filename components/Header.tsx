@@ -25,13 +25,13 @@ const Header = () => {
           <span className="text-sm text-slate-600">{session?.user.email}</span>
           <button
             onClick={handleLogOut}
-            className="text-sm font-semibold text-[#ede4d8] border border-[#ede4d8] px-3 py-1 rounded-full cursor-pointer hover:text-[#a46c49] hover:bg-[#ede4d8]"
+            className="text-sm font-semibold text-[#ede4d8] border border-[#ede4d8] px-3 py-1 rounded-full cursor-pointer hover:text-[#a46c49] hover:bg-[#ede4d8] hover:font-bold"
           >
             Log Out
           </button>
         <Link
           href="login"
-          className="text-sm font-semibold text-[#a46c49] bg-[#ede4d8] px-4 py-1.5 rounded-full hover:text-[#ede4d8] hover:bg-[#a46c49] border hover:border-[#ede4d8]"
+          className="text-sm font-semibold text-[#a46c49] bg-[#ede4d8] px-4 py-1.5 rounded-full hover:text-[#ede4d8] hover:bg-[#a46c49] border hover:border-[#ede4d8] hover:font-bold"
           >
           Log in
         </Link>
