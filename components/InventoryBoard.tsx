@@ -47,10 +47,6 @@ const InventoryBoard = () => {
     setInventories([...inventories, inventory]);
   };
 
-  // const handleSearch = {
-
-  // }
-
   const startEditing = (inventory: Inventory) => {
     setEditingId(inventory.id);
     setEditValues({
