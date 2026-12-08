@@ -21,7 +21,7 @@ const Header = () => {
           Booze Inc.
         </span> */}
         <div className="flex items-center gap-3">
-          <span className="text-sm text-slate-600">{session?.user.email}</span>
+          <span className="text-sm text-[#e7dfd3]">{session?.user.email}</span>
           <button
             onClick={handleLogOut}
             className="text-sm font-semibold text-[#ede4d8] border border-[#ede4d8] px-3 py-1 rounded-full cursor-pointer hover:text-[#a46c49] hover:bg-[#ede4d8] hover:font-bold"
