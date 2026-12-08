@@ -125,7 +125,7 @@ const InventoryCard = () => {
         </h2>
         <p className="text-sm text-[#a46c49]">{loadingText}</p>
         <SearchBox input={searchText} onInputChange={setSearchText} />
-        <SearchButton inventories={inventory} />
+        {/* <SearchButton inventories={inventory} /> */}
         <ul className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-4">
           {filteredInventories.map((inventories) => (
             <li
