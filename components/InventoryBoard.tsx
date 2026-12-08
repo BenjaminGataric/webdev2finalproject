@@ -17,6 +17,10 @@ const InventoryBoard = () => {
   const { session } = useContext(AuthContext);
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [searchText, setSearchText] = useState("");
+  const input = searchText.trim();
+  const filteredInventories = inventories.filter((inventory) =>
+    `${inventory.name}`.toLowerCase().includes(input),
+  );
   const [loading, setLoading] = useState(true);
   const [serverError, setServerError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -126,7 +130,7 @@ const InventoryBoard = () => {
         <p className="text-sm text-[#a46c49]">{loadingText}</p>
         <SearchBox input={searchText} onInputChange={setSearchText} />
         <ul className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-4">
-          {inventories.map((inventories) => (
+          {filteredInventories.map((inventories) => (
             <li
               key={inventories.id}
               className="bg-white rounded-xl border border-slate-200 p-4"
@@ -198,6 +202,9 @@ const InventoryBoard = () => {
                 <>
                   <p className="font-semibold text-slate-900">
                     {inventories.name}
+                  </p>
+                  <p className="text-sm text-slate-500">
+                    Category: {inventories.category}
                   </p>
                   <p className="text-sm text-slate-500">
                     Par: {inventories.par}
