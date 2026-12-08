@@ -44,9 +44,9 @@ const Login = () => {
   };
   if (session) {
     return (
-      <div>
-        <p>Logged in as {session.user.email}</p>
-        <Link href="/">got to inventory</Link>
+      <div className="bg-[#ede5d8] rounded-xl border border-slate-200 p-6">
+        <p className="text-[#a46c49] mb-4">Logged in as {session.user.email}</p>
+        <Link href="/" className="font-semibold text-blue-700">Go to inventory</Link>
       </div>
     );
   }
