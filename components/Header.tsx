@@ -13,9 +13,9 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-white border-b border-slate-200">
+    <header className="bg-[#a46c49]">
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <h1 className="text-lg font-bold text-slate-800">
+        <h1 className="text-lg font-bold text-[#ede5d8]">
           Liquor Management System
         </h1>
         {/* <span className="text-xs font-semibold text-slate-800 bg-slate-200 py-1 px-3 rounded-full">
