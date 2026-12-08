@@ -12,8 +12,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Public pages
-const PUBLIC_PATHS = ["/", "/login", "/signup"];
-const AUTH_PATHS = ["/login", "/signup"];
+const PUBLIC_PATHS = ["/login"];
+const AUTH_PATHS = ["/login"];
 
 // Page protection
 export async function proxy(request: NextRequest) {
