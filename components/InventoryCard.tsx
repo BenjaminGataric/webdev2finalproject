@@ -1,20 +1,19 @@
-"use Client";
+"use client";
 import { useState, useEffect, type SubmitEvent } from "react";
 import { Inventory } from "@/data/inventory";
-import { useFormState } from "react-dom";
+// import { useFormState } from "react-dom";
 
-
-const editLabel = 
+const editLabel =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
-const editButton = 
+const editButton =
   "rounded-lg px-3 py-1 text-sm font-semibold text-cyan-700 hover:bg-cyan-100 cursor-pointer";
-const cancelButton = 
+const cancelButton =
   "rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer";
 
 const InventoryCard = () => {
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [loading, setLoading] = useState(true);
-  
+
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editValues, setEditValues] = useState({
     name: "",
@@ -31,11 +30,11 @@ const InventoryCard = () => {
       setLoading(false);
     };
     loadInventory();
-  }, [],);
+  }, []);
 
-  const handleAdded = (inventory: Inventory) => {
-    setInventories([...inventories, inventory]);
-  };
+  // const handleAdded = (inventory: Inventory) => {
+  //   setInventories([...inventories, inventory]);
+  // };
 
   const startEditing = (inventory: Inventory) => {
     setEditingId(inventory.id);
@@ -46,49 +45,56 @@ const InventoryCard = () => {
     });
   };
 
-  const handleChange = async (event:SubmitEvent<HTMLFormElement>) => {
+  const handleChange = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (editingId === null) return;
 
-    const response = await fetch(`/
-      ${editingId}`, {
+    const response = await fetch(
+      `/
+      ${editingId}`,
+      {
         method: "PATCH",
-        headers: {"Content-Type": "application/json"},
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: editValues.name,
           par: editValues.par,
           stock: editValues.stock,
         }),
-      });
-      
-      if (!response.ok) {
-        console.error("Could not update Order: ", await response.text());
-        return
-      }
-      
-      const updated: Inventory = await response.json();
-      setInventories ((current) => 
-        current.map((inventories) => (inventories.id === updated.id ? updated : inventories)),
+      },
+    );
+
+    if (!response.ok) {
+      console.error("Could not update Order: ", await response.text());
+      return;
+    }
+
+    const updated: Inventory = await response.json();
+    setInventories((current) =>
+      current.map((inventories) =>
+        inventories.id === updated.id ? updated : inventories,
+      ),
+    );
+    setEditingId(null);
+  };
+
+  const handleWithdraw = async (id: number) => {
+    const response = await fetch("/" + id, { method: "DELETE" });
+    if (response.ok) {
+      setInventories(
+        inventories.filter((inventories) => inventories.id !== id),
       );
-      setEditingId(null);
-    };
+    }
+  };
 
-    const handleWithdraw = async (id: number) => {
-      const response = await fetch ("/" + id, {method: "DELETE" });
-      if (response.ok) {
-        setInventories(inventories.filter((inventories) => inventories.id !== id));
-      }
-    };
-
-    const loadingText = loading ? "Loading Inventory..." : "";
+  const loadingText = loading ? "Loading Inventory..." : "";
 
   return (
     <main className="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
       <section>
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">Liquor Inventory</h2>
-        <p className="text-sm text-slate-500">
-          {loadingText}
-        </p>
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">
+          Liquor Inventory
+        </h2>
+        <p className="text-sm text-slate-500">{loadingText}</p>
         <ul className="flex flex-col gap-3">
           {inventories.map((inventories) => (
             <li
@@ -96,14 +102,13 @@ const InventoryCard = () => {
               className="bg-white rounded-xl border border-slate-200 p-4"
             >
               {editingId === inventories.id ? (
-                <form onSubmit={handleChange}
-                className="flex flex-col gap-2">
+                <form onSubmit={handleChange} className="flex flex-col gap-2">
                   <input
                     className={editLabel}
                     required
                     value={editValues.name}
-                    onChange={(e) => 
-                      setEditValues({...editValues, name: e.target.value})
+                    onChange={(e) =>
+                      setEditValues({ ...editValues, name: e.target.value })
                     }
                     placeholder="Liquor Name"
                   />
@@ -111,8 +116,8 @@ const InventoryCard = () => {
                     className={editLabel}
                     required
                     value={editValues.par}
-                    onChange={(e) => 
-                      setEditValues({...editValues, par: e.target.value})
+                    onChange={(e) =>
+                      setEditValues({ ...editValues, par: e.target.value })
                     }
                     placeholder="Par"
                   />
@@ -120,33 +125,39 @@ const InventoryCard = () => {
                     className={editLabel}
                     required
                     value={editValues.stock}
-                    onChange={(e) => 
-                      setEditValues({...editValues, stock: e.target.value})
+                    onChange={(e) =>
+                      setEditValues({ ...editValues, stock: e.target.value })
                     }
                     placeholder="Stock"
                   />
-                <button type="submit" className={editButton}>
-                  Save
-                </button>
-                <button type="button" className={cancelButton}>
-                  Cancel
-                </button>
-              </form>
-              ) : (  
+                  <button type="submit" className={editButton}>
+                    Save
+                  </button>
+                  <button type="button" className={cancelButton}>
+                    Cancel
+                  </button>
+                </form>
+              ) : (
                 <>
-                  <p className="font-semibold text-slate-900">{inventories.name}</p>
-                  <p className="text-sm text-slate-500">Par: {inventories.par}</p>
-                  <p className="text-sm text-slate-500">Stock: {inventories.stock}</p>
+                  <p className="font-semibold text-slate-900">
+                    {inventories.name}
+                  </p>
+                  <p className="text-sm text-slate-500">
+                    Par: {inventories.par}
+                  </p>
+                  <p className="text-sm text-slate-500">
+                    Stock: {inventories.stock}
+                  </p>
                   <div>
                     <button
-                      type= "button"
+                      type="button"
                       onClick={() => startEditing(inventories)}
                       className="rounded-lg px-3 py-1 text-sm font-semibold text-cyan-700 hover:bg-cyan-50 cursor:pointer"
                     >
                       Edit
                     </button>
                     <button
-                      type= "button"
+                      type="button"
                       onClick={() => handleWithdraw(inventories.id)}
                       className="rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-50 cursor:pointer"
                     >
@@ -163,4 +174,4 @@ const InventoryCard = () => {
   );
 };
 
-export default InventoryCard();
+export default InventoryCard;

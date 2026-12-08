@@ -46,11 +46,7 @@ const Login = () => {
     return (
       <div>
         <p>Logged in as {session.user.email}</p>
-        <Link href="/">
-          <Button className="font-semibold text-slate-700">
-            Go to Inventory
-          </Button>
-        </Link>
+        <Link href="/app/page.tsx">got to inventory</Link>
       </div>
     );
   }
@@ -59,19 +55,14 @@ const Login = () => {
       <div>
         <Field>
           <FieldLabel htmlFor="textarea-message">Email</FieldLabel>
-          <Input id="email" type="email" {...register("email")} />
+          <Input id="email" typeof="email" {...register("email")} />
           {errors.email && <p className={errorStyle}>{errors.email.message}</p>}
         </Field>
       </div>
       <div>
         <Field>
           <FieldLabel htmlFor="textarea-message">Password</FieldLabel>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            {...register("password")}
-          />
+          <Input id="password" type="password" {...register("password")} />
           {errors.password && (
             <p className={errorStyle}>{errors.password.message}</p>
           )}

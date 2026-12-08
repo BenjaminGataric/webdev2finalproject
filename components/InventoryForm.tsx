@@ -18,7 +18,7 @@ const InventoryForm = ({onAdded}: InventoryProps) => {
         handleSubmit,
         reset,
         formState: {errors},
-    } = useForm<InventorySchema>({
+    } = useForm<InventoryInput>({
         resolver: zodResolver(inventorySchema),
         defaultValues: {
             name: "",

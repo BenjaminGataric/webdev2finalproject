@@ -1,8 +1,4 @@
-import AuthProvider from "@/components/AuthProvider";
+// import InventoryCard from "@/components/InventoryCard";
 export default function Home() {
-  return (
-    <main className="grid grid-cols-1 ">
-      
-    </main>
-  );
+  return <p>TEST</p>;
 }

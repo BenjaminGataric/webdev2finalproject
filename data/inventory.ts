@@ -36,3 +36,4 @@ export interface Sale {
   sold_by: string | null;
   sold_at: string;
 }
+export const inventory: Inventory[] = [];
