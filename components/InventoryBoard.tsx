@@ -1,7 +1,9 @@
 "use client";
-import { useState, useEffect, type SubmitEvent } from "react";
+import { useState, useEffect, type SubmitEvent, useContext } from "react";
 import { Inventory } from "@/data/inventory";
-// import { useFormState } from "react-dom";
+import { AuthContext } from "./AuthProvider";
+import InventoryForm from "./InventoryForm";
+import Link from "next/link";
 
 const editLabel =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
@@ -11,6 +13,7 @@ const cancelButton =
   "rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer";
 
 const InventoryBoard = () => {
+  const { session } = useContext(AuthContext);
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -168,6 +171,15 @@ const InventoryBoard = () => {
             </li>
           ))}
         </ul>
+      </section>
+      <section>
+        {session ? (
+          <InventoryForm onAdded={handleAdded} />
+        ) : (
+          <p>
+            <Link href="/login">log in</Link> to submit an item
+          </p>
+        )}
       </section>
     </main>
   );
