@@ -20,7 +20,7 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
     );
   }
   const { data, error } = await supabaseAs(authHeader)
-    .from("staff")
+    .from("inventory")
     .update({ id: result.data.email })
     .eq("id", id)
     .select();
@@ -46,7 +46,7 @@ export const DELETE = async (request: Request, { params }: RouteProps) => {
   const { id } = await params;
 
   const { data, error } = await supabaseAs(authHeader)
-    .from("staff")
+    .from("inventory")
     .delete()
     .eq("id", id)
     .select();

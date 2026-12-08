@@ -2,7 +2,10 @@ import { supabase, supabaseAs } from "@/lib/supabase";
 import { loginSchema } from "@/schema/login";
 
 export const GET = async () => {
-  const { data, error } = await supabase.from("staff").select("*").order("id");
+  const { data, error } = await supabase
+    .from("inventory")
+    .select("*")
+    .order("id");
   if (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
@@ -25,7 +28,7 @@ export const POST = async (request: Request) => {
   }
 
   const { data, error } = await supabaseAs(authHeader)
-    .from("staff")
+    .from("inventory")
     .insert(result.data)
     .select()
     .single();
