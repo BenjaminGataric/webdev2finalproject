@@ -7,7 +7,7 @@ interface Props {
 
 const SearchBox = ({ input, onInputChange }: Props) => {
   return (
-    <div>
+    <div className="m-4 border border-[#a46c49] p-1 w-full focus:outline-none">
       <input
         type="text"
         value={input}
