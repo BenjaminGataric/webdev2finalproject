@@ -10,7 +10,7 @@
  */
 
 // Access levels
-export type Role = "owner" | "manager";
+export type Role = "admin" | "user";
 
 // Logged in user
 export interface Profile {
