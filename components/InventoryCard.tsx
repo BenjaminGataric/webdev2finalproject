@@ -237,7 +237,7 @@ const InventoryCard = () => {
         {session ? (
           <InventoryForm onAdded={handleAdded} />
         ) : (
-          <p>
+          <p className="bg-[#a46c49] rounded-lg text-[#e7dfd3] max-w-2xl mt-4 p-2 cursor-pointer w-fit hover:bg-[#e7dfd3] hover:text-[#a46c49] border hover:border-[#a46c49]">
             <Link href="/login">log in</Link> to submit an item
           </p>
         )}
