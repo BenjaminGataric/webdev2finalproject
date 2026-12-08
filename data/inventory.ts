@@ -13,10 +13,10 @@
 export interface Inventory {
   id: number;
   name: string;
-  category: string;
   par: number;
   stock: number;
-  price: number;
+  // category: string;
+  // price: number;
   // discount_price: number | null;
   // discount_until: string | null;
   // list_date: string;
