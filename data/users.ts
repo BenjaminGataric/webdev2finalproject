@@ -10,21 +10,22 @@
  */
 
 // Access levels
-export type Role = "admin" | "user";
+// export type Role = "admin" | "user";
 
-// Logged in user
-export interface Profile {
-  id: string;
-  email?: string | null;
-  username: string | null;
-  role: Role;
-}
+// // Logged in user
+// export interface Profile {
+//   id: string;
+//   email?: string | null;
+//   username: string | null;
+//   role: Role;
+// }
 
 // Old type from the first version of the forms
 export interface UserAccount {
   id: number;
-  username: string;
+  email: string;
   password: string;
+  user_id: string | null;
 }
 
 export const userAccount: UserAccount[] = [];
