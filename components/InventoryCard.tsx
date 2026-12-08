@@ -1,11 +1,10 @@
 "use client";
 import { useState, useEffect, type SubmitEvent, useContext } from "react";
-import { inventory, Inventory } from "@/data/inventory";
+import { Inventory } from "@/data/inventory";
 import { AuthContext } from "./AuthProvider";
 import InventoryForm from "./InventoryForm";
 import Link from "next/link";
 import SearchBox from "./SearchBox";
-import SearchButton from "./SearchButton";
 const editLabel =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const editButton =
