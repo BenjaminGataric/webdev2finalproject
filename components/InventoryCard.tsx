@@ -1,6 +1,6 @@
 "use Client";
 import { useState, useEffect, type SubmitEvent } from "react";
-import { inventory, Inventory } from "@/data/inventory";
+import { Inventory } from "@/data/inventory";
 import { useFormState } from "react-dom";
 
 
