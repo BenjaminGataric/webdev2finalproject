@@ -22,10 +22,9 @@
 
 // Old type from the first version of the forms
 export interface UserAccount {
-  id: number;
+  user_id: number | null;
   email: string;
   password: string;
-  user_id: string | null;
 }
 
 export const userAccount: UserAccount[] = [];
