@@ -1,5 +1,5 @@
 import { supabase, supabaseAs } from "@/lib/supabase";
-import { loginSchema } from "@/schema/login";
+import { inventorySchema } from "@/schema/inventory";
 
 export const GET = async () => {
   const { data, error } = await supabase
@@ -18,7 +18,7 @@ export const POST = async (request: Request) => {
     return Response.json({ error: "Log in first." }, { status: 401 });
   }
   const body = await request.json();
-  const result = loginSchema.safeParse(body);
+  const result = inventorySchema.safeParse(body);
 
   if (!result.success) {
     return Response.json(
@@ -29,11 +29,17 @@ export const POST = async (request: Request) => {
 
   const { data, error } = await supabaseAs(authHeader)
     .from("inventory")
-    .insert(result.data)
+    .insert({
+      name: result.data.name,
+      category: result.data.category,
+      par: Number(result.data.par),
+      stock: Number(result.data.stock),
+      price: Number(result.data.price),
+    })
     .select()
     .single();
   if (error) {
-    return Response.json({ error: error.message });
+    return Response.json({ error: error.message }, { status: 500 });
   }
   return Response.json(data, { status: 201 });
 };

@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { useContext } from "react";
 import { AuthContext } from "./AuthProvider";
 import { supabase } from "@/lib/supabase";
@@ -33,8 +32,8 @@ const Header = () => {
           href="login"
           className="text-sm font-semibold text-[#a46c49] bg-[#ede4d8] px-4 py-1.5 rounded-full hover:text-[#ede4d8] hover:bg-[#a46c49] border hover:border-[#ede4d8] hover:font-bold"
           >
-          Log in
-        </Link>
+            Log in
+          </Link>
         </div>
       </div>
     </header>

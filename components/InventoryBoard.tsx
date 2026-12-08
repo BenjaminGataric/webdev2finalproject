@@ -4,6 +4,7 @@ import { Inventory } from "@/data/inventory";
 import { AuthContext } from "./AuthProvider";
 import InventoryForm from "./InventoryForm";
 import Link from "next/link";
+import SearchBox from "./SearchBox";
 
 const editLabel =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
@@ -15,13 +16,20 @@ const cancelButton =
 const InventoryBoard = () => {
   const { session } = useContext(AuthContext);
   const [inventories, setInventories] = useState<Inventory[]>([]);
+  const [searchText, setSearchText] = useState("");
+  const input = searchText.trim();
+  const filteredInventories = inventories.filter((inventory) =>
+    `${inventory.name}`.toLowerCase().includes(input),
+  );
   const [loading, setLoading] = useState(true);
-
+  const [serverError, setServerError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editValues, setEditValues] = useState({
     name: "",
+    category: "",
     par: "",
     stock: "",
+    price: "",
   });
 
   useEffect(() => {
@@ -43,31 +51,39 @@ const InventoryBoard = () => {
     setEditingId(inventory.id);
     setEditValues({
       name: String(inventory.name),
+      category: String(inventory.category),
       par: String(inventory.par),
       stock: String(inventory.stock),
+      price: String(inventory.price),
     });
   };
 
   const handleChange = async (event: SubmitEvent<HTMLFormElement>) => {
+    setServerError("");
     event.preventDefault();
     if (editingId === null) return;
+    if (!session) {
+      setServerError("Log in to edit inventory.");
+      return;
+    }
 
-    const response = await fetch(
-      `/api/talks
-      ${editingId}`,
-      {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: editValues.name,
-          par: editValues.par,
-          stock: editValues.stock,
-        }),
+    const response = await fetch(`/api/talks/${editingId}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ` + session.access_token,
       },
-    );
+      body: JSON.stringify({
+        name: editValues.name,
+        category: editValues.category,
+        par: editValues.par,
+        stock: editValues.stock,
+        price: editValues.price,
+      }),
+    });
 
     if (!response.ok) {
-      console.error("Could not update Order: ", await response.text());
+      setServerError(serverError);
       return;
     }
 
@@ -81,7 +97,18 @@ const InventoryBoard = () => {
   };
 
   const handleWithdraw = async (id: number) => {
-    const response = await fetch("/api/talks/" + id, { method: "DELETE" });
+    setServerError("");
+    if (!session) {
+      setServerError("Log in to delete inventory.");
+      return;
+    }
+    const response = await fetch("/api/talks/" + id, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ` + session.access_token,
+      },
+    });
     if (response.ok) {
       setInventories(
         inventories.filter((inventories) => inventories.id !== id),
@@ -97,8 +124,9 @@ const InventoryBoard = () => {
           Liquor Inventory
         </h2>
         <p className="text-sm text-[#a46c49]">{loadingText}</p>
+        <SearchBox input={searchText} onInputChange={setSearchText} />
         <ul className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-4">
-          {inventories.map((inventories) => (
+          {filteredInventories.map((inventories) => (
             <li
               key={inventories.id}
               className="bg-white rounded-xl border border-slate-200 p-4"
@@ -117,6 +145,15 @@ const InventoryBoard = () => {
                   <input
                     className={editLabel}
                     required
+                    value={editValues.category}
+                    onChange={(e) =>
+                      setEditValues({ ...editValues, category: e.target.value })
+                    }
+                    placeholder="Category"
+                  />
+                  <input
+                    className={editLabel}
+                    required
                     value={editValues.par}
                     onChange={(e) =>
                       setEditValues({ ...editValues, par: e.target.value })
@@ -127,17 +164,35 @@ const InventoryBoard = () => {
                     className={editLabel}
                     required
                     value={editValues.stock}
-                    onChange={(e) => 
-                      setEditValues({...editValues, stock: e.target.value})
+                    onChange={(e) =>
+                      setEditValues({ ...editValues, stock: e.target.value })
                     }
                     placeholder="Stock"
+                  />
+                  <input
+                    className={editLabel}
+                    required
+                    value={editValues.price}
+                    onChange={(e) =>
+                      setEditValues({ ...editValues, price: e.target.value })
+                    }
+                    placeholder="Price"
                   />
                   <button type="submit" className={editButton}>
                     Save
                   </button>
-                  <button type="button" className={cancelButton}>
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(null)}
+                    className={cancelButton}
+                  >
                     Cancel
                   </button>
+                  {serverError && (
+                    <p role="alert" className="text-rose-600">
+                      {serverError}
+                    </p>
+                  )}
                 </form>
               ) : (
                 <>
@@ -145,10 +200,16 @@ const InventoryBoard = () => {
                     {inventories.name}
                   </p>
                   <p className="text-sm text-slate-500">
+                    Category: {inventories.category}
+                  </p>
+                  <p className="text-sm text-slate-500">
                     Par: {inventories.par}
                   </p>
                   <p className="text-sm text-slate-500">
                     Stock: {inventories.stock}
+                  </p>
+                  <p className="text-sm text-slate-500">
+                    price: ${inventories.price.toFixed(2)}
                   </p>
                   <div>
                     <button
