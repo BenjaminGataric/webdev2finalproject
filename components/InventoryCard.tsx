@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect, type SubmitEvent, useContext } from "react";
-import { Inventory } from "@/data/inventory";
+import { inventory, Inventory } from "@/data/inventory";
 import { AuthContext } from "./AuthProvider";
 import InventoryForm from "./InventoryForm";
 import Link from "next/link";
 import SearchBox from "./SearchBox";
-
+import SearchButton from "./SearchButton";
 const editLabel =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const editButton =
@@ -13,11 +13,11 @@ const editButton =
 const cancelButton =
   "rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer";
 
-const InventoryBoard = () => {
+const InventoryCard = () => {
   const { session } = useContext(AuthContext);
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [searchText, setSearchText] = useState("");
-  const input = searchText.trim();
+  const input = searchText.trim().toLowerCase();
   const filteredInventories = inventories.filter((inventory) =>
     `${inventory.name}`.toLowerCase().includes(input),
   );
@@ -125,6 +125,7 @@ const InventoryBoard = () => {
         </h2>
         <p className="text-sm text-[#a46c49]">{loadingText}</p>
         <SearchBox input={searchText} onInputChange={setSearchText} />
+        <SearchButton inventories={inventory} />
         <ul className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-4">
           {filteredInventories.map((inventories) => (
             <li
@@ -246,4 +247,4 @@ const InventoryBoard = () => {
   );
 };
 
-export default InventoryBoard;
+export default InventoryCard;

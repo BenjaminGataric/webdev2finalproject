@@ -1,54 +1,46 @@
 "use client";
 
+import { Field } from "@base-ui/react/field";
 import { useState } from "react";
-
+import { Label } from "./ui/label";
+import type { Inventory } from "@/data/inventory";
 interface ButtonProps {
-  name: string;
-  category: string | null;
-  par: string | null;
-  stock: string | null;
-  price: string | null;
+  inventories: Inventory[];
 }
+type FilterField = "name" | "category" | "par" | "stock" | "price";
 
-export default function FilterButton({
-  name,
-  category,
-  par,
-  stock,
-  price,
-}: ButtonProps) {
-  const [filter, setFilter] = useState(name);
+export default function FilterButton({ inventories }: ButtonProps) {
+  const [filter, setFilter] = useState<FilterField>("name");
 
-  const buttons = [
-    { label: "Name", filter: name },
-    { label: "Category", filter: category },
-    { label: "par", filter: par },
-    { label: "stock", filter: stock },
-    { label: "price", filter: price },
+  const buttons: { label: string; filter: FilterField }[] = [
+    { label: "Name", filter: "name" },
+    { label: "Category", filter: "category" },
+    { label: "par", filter: "par" },
+    { label: "stock", filter: "stock" },
+    { label: "price", filter: "price" },
   ];
-
+  // const categories = [...new Set(inventories.map((item) => item.category))];
+  const name = [...new Set(inventories.map((item) => item.name))];
+  // const categories = [...new Set(inventories.map((item) => item.category))];
   return (
     <div>
       <div>
-        {buttons.map((button) => (
-          <button
-            key={button.label}
-            type="button"
-            onClick={() => button.filter && setFilter(button.filter)}
-            disabled={!button.filter}
-            title={
-              !button.filter ? `${button.label} is unavailable` : undefined
-            }
-          >
-            {button.label}
+        {buttons.map(({ label, filter }) => (
+          <button key={filter} type="button" onClick={() => setFilter(filter)}>
+            {label}
           </button>
         ))}
-      </div>
-      {/* <div>
-        {filter && (
-            
+        {filter === "name" && (
+          <select defaultValue="">
+            <option value="">Sorted by Name</option>
+            {name.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
         )}
-    </div> */}
+      </div>
     </div>
   );
 }
