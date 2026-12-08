@@ -3,6 +3,7 @@ import { Inventory } from "@/data/inventory";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { inventorySchema, InventoryInput } from "@/schema/inventory";
 
 interface InventoryProps {
     onAdded: (talk: Inventory) => void;
@@ -18,16 +19,16 @@ const InventoryForm = ({onAdded}: InventoryProps) => {
         handleSubmit,
         reset,
         formState: {errors},
-    } = useForm<InventorySchema>({
+    } = useForm<InventoryInput>({
         resolver: zodResolver(inventorySchema),
         defaultValues: {
             name: "",
-            par: "",
-            stock: "",
+            par: 0,
+            stock: 0,
         },
     });
 
-    const onSubmit: SubmitHandler<InventorySchema> = async (data) => {
+    const onSubmit: SubmitHandler<InventoryInput> = async (data) => {
         setServerError("");
         const response = await fetch("", {
             method: "POST",
@@ -52,17 +53,17 @@ const InventoryForm = ({onAdded}: InventoryProps) => {
             <div className="mb-4">
                 <label htmlFor={label}>Name</label>
                 <input {...register("name")} className={textField}/>
-                {errors.name && <p className={errorText}>{errors.name.messsage}</p>}
+                {errors.name && <p className={errorText}>{errors.name.message}</p>}
             </div>
             <div className="mb-4">
                 <label htmlFor={label}>Par</label>
-                <input {...register("Par")} className={textField}/>
-                {errors.par && <p className={errorText}>{errors.par.messsage}</p>}
+                <input {...register("par")} className={textField}/>
+                {errors.par && <p className={errorText}>{errors.par.message}</p>}
             </div>
             <div className="mb-4">
                 <label htmlFor={label}>Stock</label>
-                <input {...register("Stock")} className={textField}/>
-                {errors.stock && <p className={errorText}>{errors.stock.messsage}</p>}
+                <input {...register("stock")} className={textField}/>
+                {errors.stock && <p className={errorText}>{errors.stock.message}</p>}
             </div>
 
             <p className="text-sm text-red-900 mb-2">{serverError}</p>

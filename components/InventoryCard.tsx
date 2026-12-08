@@ -18,8 +18,8 @@ const InventoryCard = () => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editValues, setEditValues] = useState({
     name: "",
-    par: "",
-    stock: "",
+    par: 0,
+    stock: 0,
   });
 
   useEffect(() => {
@@ -40,9 +40,9 @@ const InventoryCard = () => {
   const startEditing = (inventory: Inventory) => {
     setEditingId(inventory.id);
     setEditValues({
-      name: inventory.name,
-      par: String(inventory.par),
-      stock: String(inventory.stock),
+      name: String(inventory.name),
+      par: inventory.par,
+      stock: inventory.stock,
     });
   };
 
@@ -112,7 +112,7 @@ const InventoryCard = () => {
                     required
                     value={editValues.par}
                     onChange={(e) => 
-                      setEditValues({...editValues, par: e.target.value})
+                      setEditValues({...editValues, par: Number(e.target.value)})
                     }
                     placeholder="Par"
                   />
@@ -121,7 +121,7 @@ const InventoryCard = () => {
                     required
                     value={editValues.stock}
                     onChange={(e) => 
-                      setEditValues({...editValues, stock: e.target.value})
+                      setEditValues({...editValues, stock: Number(e.target.value)})
                     }
                     placeholder="Stock"
                   />
