@@ -10,7 +10,7 @@ const editButton =
 const cancelButton =
   "rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer";
 
-const InventoryCard = () => {
+const InventoryBoard = () => {
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -174,4 +174,4 @@ const InventoryCard = () => {
   );
 };
 
-export default InventoryCard;
+export default InventoryBoard;

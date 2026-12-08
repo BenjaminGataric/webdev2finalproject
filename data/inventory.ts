@@ -17,23 +17,17 @@ export interface Inventory {
   par: number;
   stock: number;
   price: number;
-  // discount_price: number | null;
-  // discount_until: string | null;
-  // list_date: string;
-  // created_by: string | null;
-  // created_at: string;
-  // updated_at: string;
 }
 
-// Sale
-export interface Sale {
-  id: number;
-  item_id: number | null;
-  item_name: string;
-  quantity: number;
-  unit_price: number;
-  total: number;
-  sold_by: string | null;
-  sold_at: string;
-}
+// // Sale
+// export interface Sale {
+//   id: number;
+//   item_id: number | null;
+//   item_name: string;
+//   quantity: number;
+//   unit_price: number;
+//   total: number;
+//   sold_by: string | null;
+//   sold_at: string;
+// }
 export const inventory: Inventory[] = [];

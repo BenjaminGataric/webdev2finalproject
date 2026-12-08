@@ -46,7 +46,7 @@ const Login = () => {
     return (
       <div>
         <p>Logged in as {session.user.email}</p>
-        <Link href="/app/page.tsx">got to inventory</Link>
+        <Link href="/">got to inventory</Link>
       </div>
     );
   }
