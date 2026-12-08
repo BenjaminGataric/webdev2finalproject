@@ -1,5 +1,5 @@
 import { loginSchema } from "@/schema/login";
-import { supabase, supabaseAs } from "@/lib/supabase";
+import { supabase, supabaseAs } from "@/lib/supabase;
 const authHeader = request.headers.get("Authorization");
 
 // Add to Post function
