@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -43,28 +43,35 @@ const Login = () => {
     }
   };
   if (session) {
-    <div>
-      <p>Logged in as {session.user.email}</p>
-      <Link href="/">
-        <Button className="font-semibold text-slate-700">
-          Go to Inventory
-        </Button>
-      </Link>
-    </div>;
+    return (
+      <div>
+        <p>Logged in as {session.user.email}</p>
+        <Link href="/">
+          <Button className="font-semibold text-slate-700">
+            Go to Inventory
+          </Button>
+        </Link>
+      </div>
+    );
   }
   return (
     <form onSubmit={handleSubmit(onLogIn)}>
       <div>
         <Field>
           <FieldLabel htmlFor="textarea-message">Email</FieldLabel>
-          <Textarea {...register("email")} />
+          <Input id="email" type="email" {...register("email")} />
           {errors.email && <p className={errorStyle}>{errors.email.message}</p>}
         </Field>
       </div>
       <div>
         <Field>
           <FieldLabel htmlFor="textarea-message">Password</FieldLabel>
-          <Textarea {...register("password")} />
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            {...register("password")}
+          />
           {errors.password && (
             <p className={errorStyle}>{errors.password.message}</p>
           )}

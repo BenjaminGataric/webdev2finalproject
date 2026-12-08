@@ -17,12 +17,12 @@ export interface Inventory {
   par: number;
   stock: number;
   price: number;
-  discount_price: number | null;
-  discount_until: string | null;
-  list_date: string;
-  created_by: string | null;
-  created_at: string;
-  updated_at: string;
+  // discount_price: number | null;
+  // discount_until: string | null;
+  // list_date: string;
+  // created_by: string | null;
+  // created_at: string;
+  // updated_at: string;
 }
 
 // Sale
