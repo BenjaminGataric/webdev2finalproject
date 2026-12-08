@@ -8,9 +8,20 @@
  * A manager can only update the stock and discount fields with PATCH.
  * It returns the item, a message after deleting, or an error like 403 or 404.
  */
-import { createClient } from "@/lib/supabase/server";
-import { forbidden, getCurrentUser, isOwner, unauthorized } from "@/lib/auth";
-import { badRequest, dbError, notFound, parseId, readJson } from "@/lib/api";
+import { createClient } from "@/app/lib/supabase/server";
+import {
+  forbidden,
+  getCurrentUser,
+  isOwner,
+  unauthorized,
+} from "@/app/lib/auth";
+import {
+  badRequest,
+  dbError,
+  notFound,
+  parseId,
+  readJson,
+} from "@/app/lib/api";
 import {
   inventoryPatchSchema,
   inventorySchema,

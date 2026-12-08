@@ -8,10 +8,10 @@
  * It looks up the user's role so the front end knows what to show.
  * It returns the user's id, email, username and role, or a 401 if the details are wrong.
  */
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/app/lib/supabase/server";
 import { loginSchema } from "@/schema/authentication";
-import { badRequest, readJson } from "@/lib/api";
-import { getCurrentUser } from "@/lib/auth";
+import { badRequest, readJson } from "@/app/lib/api";
+import { getCurrentUser } from "@/app/lib/auth";
 
 // Log in
 export const POST = async (request: Request) => {

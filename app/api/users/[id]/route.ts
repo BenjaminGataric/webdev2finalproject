@@ -8,9 +8,14 @@
  * This makes sure the app always has at least one owner.
  * It returns the updated user, or an error if the id or role is bad.
  */
-import { createClient } from "@/lib/supabase/server";
-import { forbidden, getCurrentUser, isOwner, unauthorized } from "@/lib/auth";
-import { badRequest, dbError, notFound, readJson } from "@/lib/api";
+import { createClient } from "@/app/lib/supabase/server";
+import {
+  forbidden,
+  getCurrentUser,
+  isOwner,
+  unauthorized,
+} from "@/app/lib/auth";
+import { badRequest, dbError, notFound, readJson } from "@/app/lib/api";
 import { roleSchema } from "@/schema/inventory";
 
 // Route params

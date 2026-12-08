@@ -8,10 +8,15 @@
  * It loads the sales, writes one row per sale and adds a totals row at the bottom.
  * It returns a CSV file that opens in Excel.
  */
-import { createClient } from "@/lib/supabase/server";
-import { forbidden, getCurrentUser, isOwner, unauthorized } from "@/lib/auth";
-import { badRequest, dbError } from "@/lib/api";
-import type { Sale } from "@/data/liquor";
+import { createClient } from "@/app/lib/supabase/server";
+import {
+  forbidden,
+  getCurrentUser,
+  isOwner,
+  unauthorized,
+} from "@/app/lib/auth";
+import { badRequest, dbError } from "@/app/lib/api";
+import type { Sale } from "@/data/inventory";
 
 const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);
 

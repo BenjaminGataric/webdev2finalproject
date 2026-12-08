@@ -8,8 +8,8 @@
  * After this, protected pages send the user back to the log in page.
  * It returns a message saying the user was logged out.
  */
-import { createClient } from "@/lib/supabase/server";
-import { dbError } from "@/lib/api";
+import { createClient } from "@/app/lib/supabase/server";
+import { dbError } from "@/app/lib/api";
 
 // Log out
 export const POST = async () => {

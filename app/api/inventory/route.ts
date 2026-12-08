@@ -9,11 +9,16 @@
  * Each request is async and gets its own Supabase client, so many users can use it at once.
  * It returns the list of items, or the new item after it is created.
  */
-import { createClient } from "@/lib/supabase/server";
-import { forbidden, getCurrentUser, isOwner, unauthorized } from "@/lib/auth";
-import { badRequest, dbError, readJson } from "@/lib/api";
+import { createClient } from "@/app/lib/supabase/server";
+import {
+  forbidden,
+  getCurrentUser,
+  isOwner,
+  unauthorized,
+} from "@/app/lib/auth";
+import { badRequest, dbError, readJson } from "@/app/lib/api";
 import { inventorySchema } from "@/schema/inventory";
-import type { Inventory } from "@/data/liquor";
+import type { Inventory } from "@/data/inventory";
 
 // Turn a year, month or day into a date range
 function dateRange(value: string): [string, string] | null {

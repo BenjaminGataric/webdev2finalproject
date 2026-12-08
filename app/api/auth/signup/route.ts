@@ -8,9 +8,9 @@
  * The database then makes their profile, and the first account becomes the owner.
  * It returns the new user's details, or an error if the input is bad or the email is taken.
  */
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/app/lib/supabase/server";
 import { signupSchema } from "@/schema/authentication";
-import { badRequest, readJson } from "@/lib/api";
+import { badRequest, readJson } from "@/app/lib/api";
 
 // Sign up
 export const POST = async (request: Request) => {

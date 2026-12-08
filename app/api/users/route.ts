@@ -8,9 +8,14 @@
  * It reads the profiles table, and passwords are never stored there.
  * It returns each user's id, username, role and sign up date.
  */
-import { createClient } from "@/lib/supabase/server";
-import { forbidden, getCurrentUser, isOwner, unauthorized } from "@/lib/auth";
-import { dbError } from "@/lib/api";
+import { createClient } from "@/app/lib/supabase/server";
+import {
+  forbidden,
+  getCurrentUser,
+  isOwner,
+  unauthorized,
+} from "@/app/lib/auth";
+import { dbError } from "@/app/lib/api";
 
 // Get all users (owner only)
 export const GET = async () => {

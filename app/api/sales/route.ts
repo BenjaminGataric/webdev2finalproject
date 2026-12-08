@@ -9,9 +9,9 @@
  * This stops two people from selling the last item at the same time.
  * It returns the list of sales, the new sale, or an error if there isn't enough stock.
  */
-import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser, unauthorized } from "@/lib/auth";
-import { badRequest, dbError, notFound, readJson } from "@/lib/api";
+import { createClient } from "@/app/lib/supabase/server";
+import { getCurrentUser, unauthorized } from "@/app/lib/auth";
+import { badRequest, dbError, notFound, readJson } from "@/app/lib/api";
 import { saleSchema } from "@/schema/inventory";
 
 const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);

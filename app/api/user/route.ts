@@ -8,8 +8,8 @@
  * The front end can use the role to decide what to show, like owner only buttons.
  * It returns the user's id, email, username and role, or a 401 if nobody is logged in.
  */
-import { createClient } from "@/lib/supabase/server";
-import { getCurrentUser, unauthorized } from "@/lib/auth";
+import { createClient } from "@/app/lib/supabase/server";
+import { getCurrentUser, unauthorized } from "@/app/lib/auth";
 
 // Get current user
 export const GET = async () => {
