@@ -1,81 +1,83 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import Link from "next/link";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { registerSchema, RegisterSchema } from "@/schema/userauth";
-import { UserAccount } from "@/data/users";
+import { loginSchema, LoginInput } from "@/schema/login";
+import { supabase } from "@/app/lib/supabase";
+import { AuthContext } from "./AuthProvider";
 
-interface UserProps {
-  onAdded: (userAccount: UserAccount) => void;
-}
 const errorStyle = "text-sm text-red-900 mb-2";
-const Login = ({ onAdded }: UserProps) => {
+
+const Login = () => {
+  const { session } = useContext(AuthContext);
   const [serverError, setServerError] = useState("");
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegisterSchema>({
-    resolver: zodResolver(registerSchema),
+  } = useForm<LoginInput>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
-      username: "",
+      email: "",
       password: "",
     },
   });
 
-  const onSubmit: SubmitHandler<RegisterSchema> = async (data) => {
+  const onSignUp: SubmitHandler<LoginInput> = async (data) => {
     setServerError("");
-    const response = await fetch("/api/user", {
-      method: "GET",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (response.ok) {
-      const created: UserAccount = await response.json();
-      onAdded(created);
-    } else {
-      setServerError("The server did not respond (" + response.status + ").");
+    const { error } = await supabase.auth.signUp(data);
+    if (error) {
+      setServerError(error.message);
     }
   };
+
+  const onLogIn: SubmitHandler<LoginInput> = async (data) => {
+    setServerError("");
+    const { error } = await supabase.auth.signInWithPassword(data);
+    if (error) {
+      setServerError(error.message);
+    }
+  };
+  if (session) {
+    <div>
+      <p>Logged in as {session.user.email}</p>
+      <Link href="/">
+        <Button className="font-semibold text-slate-700">
+          Go to Inventory
+        </Button>
+      </Link>
+    </div>;
+  }
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form onSubmit={handleSubmit(onLogIn)}>
       <div>
-        <h1>Log In</h1>
+        <Field>
+          <FieldLabel htmlFor="textarea-message">Email</FieldLabel>
+          <Textarea {...register("email")} />
+          {errors.email && <p className={errorStyle}>{errors.email.message}</p>}
+        </Field>
       </div>
       <div>
-        <div>
-          <Field>
-            <FieldLabel htmlFor="textarea-message">Username</FieldLabel>
-            <Textarea
-              {...register("username")}
-              id="textarea-message"
-              placeholder="Enter Username"
-            />
-            {errors.username && (
-              <p className={errorStyle}>{errors.username.message}</p>
-            )}
-          </Field>
-        </div>
-        <div>
-          <Field>
-            <FieldLabel htmlFor="textarea-message">Password</FieldLabel>
-            <Textarea id="textarea-message" placeholder="Enter Password" />
-            {errors.password && (
-              <p className={errorStyle}>{errors.password.message}</p>
-            )}
-          </Field>
-        </div>
+        <Field>
+          <FieldLabel htmlFor="textarea-message">Password</FieldLabel>
+          <Textarea {...register("password")} />
+          {errors.password && (
+            <p className={errorStyle}>{errors.password.message}</p>
+          )}
+        </Field>
+      </div>
+      <p className={errorStyle}>{serverError}</p>
+      <div>
+        <Button type="submit">Log In</Button>
       </div>
       <div>
-        <div>
-          <p>{serverError}</p>
-          <Button variant="outline" type="submit">
-            Sign Up
-          </Button>
-        </div>
+        <Button type="button" onClick={handleSubmit(onSignUp)}>
+          Sign Up
+        </Button>
       </div>
     </form>
   );
