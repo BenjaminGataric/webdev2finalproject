@@ -88,13 +88,13 @@ const InventoryBoard = () => {
 
   const loadingText = loading ? "Loading Inventory..." : "";
   return (
-    <main className="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <main className="max-w-5xl mx-auto p-6">
       <section>
         <h2 className="text-2xl font-bold text-[#a46c49] mb-4">
           Liquor Inventory
         </h2>
         <p className="text-sm text-[#a46c49]">{loadingText}</p>
-        <ul className="flex flex-col gap-3">
+        <ul className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-4">
           {inventories.map((inventories) => (
             <li
               key={inventories.id}
@@ -151,14 +151,14 @@ const InventoryBoard = () => {
                     <button
                       type="button"
                       onClick={() => startEditing(inventories)}
-                      className="rounded-lg px-3 py-1 text-sm font-semibold text-cyan-700 hover:bg-cyan-50 cursor:pointer"
+                      className={editButton}
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => handleWithdraw(inventories.id)}
-                      className="rounded-lg px-3 py-1 text-sm font-semibold text-rose-700 hover:bg-rose-50 cursor:pointer"
+                      className={cancelButton}
                     >
                       Delete
                     </button>
