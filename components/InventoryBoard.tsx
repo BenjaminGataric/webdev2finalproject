@@ -17,8 +17,8 @@ const InventoryBoard = () => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editValues, setEditValues] = useState({
     name: "",
-    par: 0,
-    stock: 0,
+    par: "",
+    stock: "",
   });
 
   useEffect(() => {
@@ -40,8 +40,8 @@ const InventoryBoard = () => {
     setEditingId(inventory.id);
     setEditValues({
       name: String(inventory.name),
-      par: inventory.par,
-      stock: inventory.stock,
+      par: String(inventory.par),
+      stock: String(inventory.stock),
     });
   };
 
@@ -91,10 +91,10 @@ const InventoryBoard = () => {
   return (
     <main className="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
       <section>
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">
+        <h2 className="text-2xl font-bold text-[#a46c49] mb-4">
           Liquor Inventory
         </h2>
-        <p className="text-sm text-slate-500">{loadingText}</p>
+        <p className="text-sm text-[#a46c49]">{loadingText}</p>
         <ul className="flex flex-col gap-3">
           {inventories.map((inventories) => (
             <li
