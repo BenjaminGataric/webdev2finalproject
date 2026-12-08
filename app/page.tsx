@@ -1,4 +1,4 @@
-// import InventoryCard from "@/components/InventoryCard";
+import InventoryBoard from "@/components/InventoryBoard";
 export default function Home() {
-  return <p>TEST</p>;
+  return <InventoryBoard />;
 }
