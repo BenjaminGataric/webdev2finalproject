@@ -1,5 +1,5 @@
 import { supabaseAs } from "@/lib/supabase";
-import { loginSchema } from "@/schema/login";
+import { inventorySchema } from "@/schema/inventory";
 
 interface RouteProps {
   params: Promise<{ id: string }>;
@@ -12,7 +12,7 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
   }
   const { id } = await params;
   const body = await request.json();
-  const result = loginSchema.safeParse(body);
+  const result = inventorySchema.safeParse(body);
   if (!result.success) {
     return Response.json(
       { error: result.error.issues[0].message },
@@ -21,7 +21,13 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
   }
   const { data, error } = await supabaseAs(authHeader)
     .from("inventory")
-    .update({ id: result.data.email })
+    .update({
+      name: result.data.name,
+      category: result.data.category,
+      par: Number(result.data.par),
+      stock: Number(result.data.stock),
+      price: Number(result.data.price),
+    })
     .eq("id", id)
     .select();
 
@@ -30,7 +36,7 @@ export const PATCH = async (request: Request, { params }: RouteProps) => {
   }
   if (data.length === 0) {
     return Response.json(
-      { error: "No account with that id." },
+      { error: "No inventory item with that id." },
       { status: 404 },
     );
   }

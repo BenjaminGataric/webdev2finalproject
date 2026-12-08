@@ -1,5 +1,5 @@
 /**
- * File: data/liquor.ts
+ * File: data/inventory.ts
  * Author: Noah Urbano
  * Date: December 7, 2026
  * This file defines the types for inventory items and sales.
@@ -13,20 +13,10 @@
 export interface Inventory {
   id: number;
   name: string;
+  category: string;
   par: number;
   stock: number;
   price: number;
 }
 
-// // Sale
-// export interface Sale {
-//   id: number;
-//   item_id: number | null;
-//   item_name: string;
-//   quantity: number;
-//   unit_price: number;
-//   total: number;
-//   sold_by: string | null;
-//   sold_at: string;
-// }
 export const inventory: Inventory[] = [];

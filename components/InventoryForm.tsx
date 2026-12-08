@@ -29,10 +29,11 @@ const InventoryForm = ({ onAdded }: InventoryProps) => {
       name: "",
       par: "",
       stock: "",
+      price: "",
     },
   });
-
   const onSubmit: SubmitHandler<InventoryInput> = async (data) => {
+    console.log("submid fired", data, "session:", session);
     setServerError("");
     if (!session) {
       return;
@@ -50,28 +51,63 @@ const InventoryForm = ({ onAdded }: InventoryProps) => {
       onAdded(created);
       reset();
     } else {
-      setServerError("The server SAID NO (" + response.status + ").");
+      // setServerError("The server SAID NO (" + response.status + ").");
+      const body = await response.json().catch(() => null);
+      setServerError(body?.error ?? `The server said no (${response.status}).`);
     }
   };
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (errs) => console.log("invalid", errs))}
       className="bg-white rounded-xl border bborder-slate-200 p-6"
     >
       <div className="mb-4">
         <label htmlFor={label}>Name</label>
-        <input {...register("name")} className={textField} />
+        <input
+          {...register("name")}
+          placeholder="Enter product name"
+          className={textField}
+        />
         {errors.name && <p className={errorText}>{errors.name.message}</p>}
       </div>
       <div className="mb-4">
+        <label htmlFor={label}>Category</label>
+        <input
+          {...register("category")}
+          placeholder="Enter Category"
+          className={textField}
+        />
+        {errors.category && (
+          <p className={errorText}>{errors.category.message}</p>
+        )}
+      </div>
+      <div className="mb-4">
         <label htmlFor={label}>Par</label>
-        <input {...register("par")} className={textField} />
+        <input
+          {...register("par")}
+          placeholder="Enter Par level"
+          className={textField}
+        />
         {errors.par && <p className={errorText}>{errors.par.message}</p>}
       </div>
       <div className="mb-4">
         <label htmlFor={label}>Stock</label>
-        <input {...register("stock")} className={textField} />
+        <input
+          {...register("stock")}
+          placeholder="Enter Stock in hand"
+          className={textField}
+        />
         {errors.stock && <p className={errorText}>{errors.stock.message}</p>}
+      </div>
+      <div className="mb-4">
+        <label htmlFor={label}>Price</label>
+        <input
+          {...register("price")}
+          placeholder="Enter Price."
+          className={textField}
+        />
+
+        {errors.price && <p className={errorText}>{errors.price.message}</p>}
       </div>
 
       <p className="text-sm text-red-900 mb-2">{serverError}</p>

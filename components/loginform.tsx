@@ -55,7 +55,7 @@ const Login = () => {
       <div>
         <Field>
           <FieldLabel htmlFor="textarea-message">Email</FieldLabel>
-          <Input id="email" typeof="email" {...register("email")} />
+          <Input id="email" type="email" {...register("email")} />
           {errors.email && <p className={errorStyle}>{errors.email.message}</p>}
         </Field>
       </div>
