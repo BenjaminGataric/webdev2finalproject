@@ -1,3 +1,9 @@
+/**
+ * File: Footer.tsx
+ * Contributors: Devon H.
+ * Notes: Footer bar is styled at the bootom of the page for further editing whehn.
+ */
+
 const Footer = () => {
   return (
     <footer className="bg-[#ede4d8]">
