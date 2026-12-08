@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, createContext } from "react";
 import { Session } from "@supabase/supabase-js";
-import { supabase } from "@/app/lib/supabase";
+import { supabase } from "@/lib/supabase";
 
 interface AuthContextValue {
   session: Session | null;

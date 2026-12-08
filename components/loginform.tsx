@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useContext } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { loginSchema, LoginInput } from "@/schema/login";
-import { supabase } from "@/app/lib/supabase";
+import { supabase } from "@/lib/supabase";
 import { AuthContext } from "./AuthProvider";
 
 const errorStyle = "text-sm text-red-900 mb-2";
