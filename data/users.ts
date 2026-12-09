@@ -9,18 +9,6 @@
  * It exports the Role type and the Profile interface used by the API routes.
  */
 
-// Access levels
-// export type Role = "admin" | "user";
-
-// // Logged in user
-// export interface Profile {
-//   id: string;
-//   email?: string | null;
-//   username: string | null;
-//   role: Role;
-// }
-
-// Old type from the first version of the forms
 export interface UserAccount {
   user_id: number | null;
   email: string;
