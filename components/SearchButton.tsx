@@ -7,92 +7,72 @@
 
 import { useState } from "react";
 import type { Inventory } from "@/data/inventory";
+
+export type FilterField = "name" | "category" | "par" | "stock" | "price";
 interface ButtonProps {
   inventories: Inventory[];
+  onFilterChange: (field: FilterField, value: string) => void;
 }
-type FilterField = "name" | "category" | "par" | "stock" | "price";
 
-export default function FilterButton({ inventories }: ButtonProps) {
-  // Authentication
+export default function FilterButton({
+  inventories,
+  onFilterChange,
+}: ButtonProps) {
   const [filter, setFilter] = useState<FilterField>("name");
-  // Lables and filter names
+  const [selectedValue, setSelectedValue] = useState("");
+  // Button Definitions
   const buttons: { label: string; filter: FilterField }[] = [
     { label: "Name", filter: "name" },
     { label: "Category", filter: "category" },
-    { label: "par", filter: "par" },
-    { label: "stock", filter: "stock" },
-    { label: "price", filter: "price" },
+    { label: "Par", filter: "par" },
+    { label: "Stock", filter: "stock" },
+    { label: "Price", filter: "price" },
   ];
+  // Handler for drop down change
+  const handleFieldChange = (field: FilterField) => {
+    setFilter(field);
+    setSelectedValue("");
+    onFilterChange(field, "");
+  };
+  // Handler for Options change
+  const handleValueChange = (value: string) => {
+    setSelectedValue(value);
+    onFilterChange(filter, value);
+  };
+  // Dropdown Options: Removes duplicate items
+  const options: Record<FilterField, string[]> = {
+    name: [...new Set(inventories.map((item) => item.name))],
+    category: [...new Set(inventories.map((item) => item.category))],
+    par: [...new Set(inventories.map((item) => String(item.par)))],
+    stock: [...new Set(inventories.map((item) => String(item.stock)))],
+    price: [...new Set(inventories.map((item) => String(item.price)))],
+  };
 
-  //
-  const names = [...new Set(inventories.map((item) => item.name))];
-  const categories = [...new Set(inventories.map((item) => item.category))];
-  const par = [...new Set(inventories.map((item) => item.par))];
-  const price = [...new Set(inventories.map((item) => item.price))];
-  const stock = [...new Set(inventories.map((item) => item.stock))];
-  // Using Filter will provide the list of inventory as listed
   return (
     <div>
       <div>
         {buttons.map(({ label, filter }) => (
-          <button key={filter} type="button" onClick={() => setFilter(filter)}>
+          <button
+            className="bg-[#a46c49] rounded-lg text-[#e7dfd3] max-w-xl mt-4 p-1 cursor-pointer w-fit hover:bg-[#e7dfd3] hover:text-[#a46c49] border hover:border-[#a46c49]"
+            key={filter}
+            type="button"
+            onClick={() => handleFieldChange(filter)}
+          >
             {label}
           </button>
         ))}
 
-        {filter === "name" && (
-          <select defaultValue="">
-            <option value="">name</option>
-            {names.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        )}
-
-        {filter === "category" && (
-          <select defaultValue="">
-            <option value="">category</option>
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
-        )}
-        {filter === "par" && (
-          <select defaultValue="">
-            <option value="">par</option>
-            {par.map((par) => (
-              <option key={par} value={par}>
-                {par}
-              </option>
-            ))}
-          </select>
-        )}
-
-        {filter === "stock" && (
-          <select defaultValue="">
-            <option value="">Stock</option>
-            {price.map((price) => (
-              <option key={price} value={price}>
-                {price}
-              </option>
-            ))}
-          </select>
-        )}
-
-        {filter === "price" && (
-          <select defaultValue="">
-            <option value="">Price</option>
-            {stock.map((stock) => (
-              <option key={stock} value={stock}>
-                {stock}
-              </option>
-            ))}
-          </select>
-        )}
+        <select
+          value={selectedValue}
+          onChange={(event) => handleValueChange(event.target.value)}
+        >
+          <option value="">All {filter}</option>
+          {options[filter].map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   );

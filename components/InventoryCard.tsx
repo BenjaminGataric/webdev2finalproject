@@ -5,6 +5,7 @@ import { AuthContext } from "./AuthProvider";
 import InventoryForm from "./InventoryForm";
 import Link from "next/link";
 import SearchBox from "./SearchBox";
+import SearchButton, { type FilterField } from "./SearchButton";
 const editLabel =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const editButton =
@@ -16,10 +17,19 @@ const InventoryCard = () => {
   const { session } = useContext(AuthContext);
   const [inventories, setInventories] = useState<Inventory[]>([]);
   const [searchText, setSearchText] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState<{
+    field: FilterField;
+    value: string;
+  } | null>(null);
   const input = searchText.trim().toLowerCase();
-  const filteredInventories = inventories.filter((inventory) =>
-    `${inventory.name}`.toLowerCase().includes(input),
-  );
+  const filteredInventories = inventories.filter((inventory) => {
+    const matchesSearch = inventory.name.toLowerCase().includes(input);
+    const matchesSelectedFilter =
+      !selectedFilter ||
+      String(inventory[selectedFilter.field]) === selectedFilter.value;
+
+    return matchesSearch && matchesSelectedFilter;
+  });
   const [loading, setLoading] = useState(true);
   const [serverError, setServerError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -124,7 +134,12 @@ const InventoryCard = () => {
         </h2>
         <p className="text-sm text-[#a46c49]">{loadingText}</p>
         <SearchBox input={searchText} onInputChange={setSearchText} />
-        {/* <SearchButton inventories={inventory} /> */}
+        <SearchButton
+          inventories={inventories}
+          onFilterChange={(field, value) =>
+            setSelectedFilter(value ? { field, value } : null)
+          }
+        />
         <ul className="grid grid-cols-1 sm:grid-cols-3 lg-grid-cols-3 gap-4">
           {filteredInventories.map((inventories) => (
             <li
