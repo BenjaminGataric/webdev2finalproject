@@ -1,4 +1,6 @@
-import InventoryCard from "@/components/InventoryCard";
+// Main DashBoard
+
+import InventoryBoard from "@/components/InventoryBoard";
 export default function Home() {
-  return <InventoryCard />;
+  return <InventoryBoard />;
 }

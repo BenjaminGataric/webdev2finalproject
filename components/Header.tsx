@@ -17,9 +17,6 @@ const Header = () => {
         <h1 className="text-lg font-bold text-[#ede5d8]">
           Liquor Management System
         </h1>
-        {/* <span className="text-xs font-semibold text-slate-800 bg-slate-200 py-1 px-3 rounded-full">
-          Booze Inc.
-        </span> */}
         <div className="flex items-center gap-3">
           <span className="text-sm text-[#e7dfd3]">{session?.user.email}</span>
           <button
@@ -28,9 +25,9 @@ const Header = () => {
           >
             Log Out
           </button>
-        <Link
-          href="login"
-          className="text-sm font-semibold text-[#a46c49] bg-[#ede4d8] px-4 py-1.5 rounded-full hover:text-[#ede4d8] hover:bg-[#a46c49] border hover:border-[#ede4d8] hover:font-bold"
+          <Link
+            href="login"
+            className="text-sm font-semibold text-[#a46c49] bg-[#ede4d8] px-4 py-1.5 rounded-full hover:text-[#ede4d8] hover:bg-[#a46c49] border hover:border-[#ede4d8] hover:font-bold"
           >
             Log in
           </Link>
