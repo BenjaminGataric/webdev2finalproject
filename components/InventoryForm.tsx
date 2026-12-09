@@ -21,6 +21,7 @@ const textField =
   "w-full rounded-lg border border-slate-300 px-4 py-2 my-3 text-slate-900 focus:border-cyan-500 focus:outline-none";
 const errorText = "text-sm text-rose-600 mt-1";
 
+//Form for inventory. Required approved and active session to register inputs and handles the users register, submit, reset, and calls for the onAdded when a new items is added.
 const InventoryForm = ({ onAdded }: InventoryProps) => {
   const { session } = useContext(AuthContext);
   const [serverError, setServerError] = useState("");
@@ -38,6 +39,9 @@ const InventoryForm = ({ onAdded }: InventoryProps) => {
       price: "",
     },
   });
+  //onSubmit requires the user to have an active sessions ongoing before being able to submit
+  //On success, the form allows the user to be able to add a new item to the inventory board for editing and tracking.
+  //If the user does not fill out the fields properly, the form will throw the user an error corresponding to the issues.
   const onSubmit: SubmitHandler<InventoryInput> = async (data) => {
     console.log("submid fired", data, "session:", session);
     setServerError("");
@@ -63,9 +67,11 @@ const InventoryForm = ({ onAdded }: InventoryProps) => {
     }
   };
   return (
+    //User form for inventory adding.
+    //All fields are required to before being able to submit the form.
     <form
       onSubmit={handleSubmit(onSubmit, (errs) => console.log("invalid", errs))}
-      className="bg-white rounded-xl border bborder-slate-200 p-6"
+      className="bg-white rounded-xl border border-slate-200 p-6"
     >
       <div className="mb-4">
         <label htmlFor={label}>Name</label>
