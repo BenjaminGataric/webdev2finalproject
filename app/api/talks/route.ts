@@ -13,7 +13,7 @@ export const GET = async () => {
   return Response.json(data);
 };
 
-//Add an ite
+//Add an item
 export const POST = async (request: Request) => {
   //Must be logged in
   const authHeader = request.headers.get("Authorization");
