@@ -1,3 +1,9 @@
+/**
+ * File: Header.tsx
+ * Contributors: Devon H.
+ * Notes: The header component is used throughout the webapplication and shows the title of our application as well as the log in and log out button for users. The header also features the users email when they are logged in, while no email will be displayed if the user is not logged in.
+ */
+
 "use client";
 import Link from "next/link";
 import { useContext } from "react";

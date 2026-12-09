@@ -1,3 +1,9 @@
+/**
+ * File: InventoryForm.tsx
+ * Contributors: Devon H.
+ * Notes: The inventory form is only visible to the user is logged in and allows logged in users to be able to add items and stock to the inventory list. The form takes inputs such as item name, par, stock and price and returns an error if any of the fields are left null through the inventory schema.
+ */
+
 "use client";
 import { Inventory } from "@/data/inventory";
 import { inventorySchema, InventoryInput } from "@/schema/inventory";
